@@ -62,7 +62,7 @@ This typically indicates that your device does not have a healthy Internet conne
           background-color: #f97316; /* orange-500 */
           border-radius: 9999px;
         }
-      `}),X.jsx("header",{className:"sticky top-0 z-40 backdrop-blur-md bg-slate-900/80 border-b border-slate-800",children:X.jsxs("div",{className:"max-w-4xl mx-auto px-4 py-4 flex justify-between items-center",children:[X.jsxs("div",{className:"flex items-center gap-3",children:[d&&X.jsx("button",{onClick:()=>p(null),className:"p-2 -ml-2 hover:bg-slate-800 rounded-full transition-colors",children:X.jsx(Hv,{className:"w-6 h-6 text-orange-500"})}),X.jsxs("div",{className:"relative",children:[X.jsxs("h1",{className:"text-xl md:text-2xl font-bold tracking-tight",children:["ПЛАНЕТА.",X.jsx("span",{className:"text-orange-500",children:"ОБРАЗ"})]}),X.jsx("div",{className:"animate-orange-line"})]})]}),X.jsx("button",{onClick:_?tt:()=>q(!0),className:`p-2 rounded-full transition-all ${_?"bg-orange-500 text-white":"bg-slate-800 text-slate-400 hover:text-white"}`,children:_?X.jsx(P3,{className:"w-5 h-5"}):X.jsx(z3,{className:"w-5 h-5"})})]})}),X.jsxs("main",{className:"max-w-4xl mx-auto px-4 py-8 relative z-10",children:[!d&&X.jsxs("div",{className:"animate-in fade-in slide-in-from-bottom-4 duration-500",children:[X.jsx("h2",{className:"text-center text-slate-400 mb-8 uppercase tracking-widest text-sm font-semibold relative z-20 bg-slate-900/50 inline-block px-4 py-1 rounded-full mx-auto backdrop-blur-sm",children:"Выберите производителя"}),X.jsx("div",{className:"grid grid-cols-1 md:grid-cols-2 gap-4",children:n.map(A=>X.jsxs("div",{onClick:b=>{if(window.innerWidth<768){const N=b.currentTarget;N.classList.contains("mobile-active")?p(A.id):(document.querySelectorAll(".mobile-active").forEach(x=>x.classList.remove("mobile-active")),N.classList.add("mobile-active"),setTimeout(()=>{p(A.id)},1200))}else p(A.id)},className:`group relative h-64 bg-slate-800 rounded-3xl overflow-hidden cursor-pointer 
+      `}),X.jsx("header",{className:"sticky top-0 z-40 backdrop-blur-md bg-slate-900/80 border-b border-slate-800",children:X.jsxs("div",{className:"max-w-4xl mx-auto px-4 py-4 flex justify-between items-center",children:[X.jsxs("div",{className:"flex items-center gap-3",children:[d&&X.jsx("button",{onClick:()=>p(null),className:"p-2 -ml-2 hover:bg-slate-800 rounded-full transition-colors",children:X.jsx(Hv,{className:"w-6 h-6 text-orange-500"})}),X.jsxs("div",{className:"relative",children:[X.jsxs("h1",{className:"text-xl md:text-2xl font-bold tracking-tight",children:["ПЛАНЕТА.",X.jsx("span",{className:"text-orange-500",children:"ОБРАЗ"})]}),X.jsx("div",{className:"animate-orange-line"})]})]}),X.jsx("button",{onClick:_?tt:()=>q(!0),className:`p-2 rounded-full transition-all ${_?"bg-orange-500 text-white":"bg-slate-800 text-slate-400 hover:text-white"}`,children:_?X.jsx(P3,{className:"w-5 h-5"}):X.jsx(z3,{className:"w-5 h-5"})})]})}),X.jsxs("main",{className:"max-w-4xl mx-auto px-4 py-8 relative z-10",children:[!d&&X.jsxs("div",{className:"animate-in fade-in slide-in-from-bottom-4 duration-500",children:[X.jsx("h2",{className:"text-center text-slate-400 mb-8 uppercase tracking-widest text-sm font-semibold relative z-20 bg-slate-900/50 inline-block px-4 py-1 rounded-full mx-auto backdrop-blur-sm",children:"Выберите производителя"}),X.jsx("div",{className:"grid grid-cols-1 md:grid-cols-2 gap-4",children:n.map(A=>X.jsxs("div",{onClick:b=>{if(window.innerWidth<768){const N=b.currentTarget;N.classList.contains("mobile-active")?p(A.id):(document.querySelectorAll(".mobile-active").forEach(x=>x.classList.remove("mobile-active")),N.classList.add("mobile-active"),setTimeout(()=>{p(A.id)},1700))}else p(A.id)},className:`group relative h-64 bg-slate-800 rounded-3xl overflow-hidden cursor-pointer 
                     transition-all duration-300 border border-slate-700 
                     /* Стили ховера для ПК */
                     hover:shadow-2xl hover:shadow-orange-500/10 hover:border-orange-500/50 
@@ -78,10 +78,18 @@ This typically indicates that your device does not have a healthy Internet conne
                             group-[.mobile-active]:left-8 group-[.mobile-active]:translate-x-0 group-[.mobile-active]:bottom-auto group-[.mobile-active]:top-1/2 group-[.mobile-active]:-translate-y-1/2 group-[.mobile-active]:opacity-80
                             ${A.id==="egger"?"group-[.mobile-active]:h-[65%]":"group-[.mobile-active]:h-[50%]"}
                           `}),X.jsx("img",{src:Y3,alt:"Spinner",className:`absolute w-24 h-24 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out delay-300
-                             opacity-0 scale-0 
-                             group-hover:scale-100 group-hover:opacity-100
-                             group-[.mobile-active]:scale-100 group-[.mobile-active]:opacity-100
-                           `}),X.jsx("img",{src:Q3,alt:"Right",className:`absolute w-32 h-auto top-1/2 right-8 -translate-y-1/2 translate-x-12 transition-all duration-700 ease-out delay-500
+     
+     /* --- ВОТ ЗДЕСЬ ИЗМЕНЕНИЯ --- */
+     scale-0 
+     /* На мобильных (по умолчанию) делаем его 75% от размера */
+     group-[.mobile-active]:scale-75 
+     group-[.mobile-active]:opacity-100
+     
+     /* На ПК (md и выше) возвращаем 100% */
+     md:group-hover:scale-100 
+     group-hover:opacity-100
+     /* --------------------------- */
+   `}),X.jsx("img",{src:Q3,alt:"Right",className:`absolute w-32 h-auto top-1/2 right-8 -translate-y-1/2 translate-x-12 transition-all duration-700 ease-out delay-500
                              opacity-0 scale-50 
                              group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100
                              group-[.mobile-active]:translate-x-0 group-[.mobile-active]:scale-100 group-[.mobile-active]:opacity-100
