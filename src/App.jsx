@@ -434,7 +434,7 @@ export default function FacadePriceList() {
                           // Сделаем авто-переход через задержку для удобства:
                           setTimeout(() => {
                              setSelectedManId(man.id);
-                          }, 1200); // 1.2 секунды на анимацию
+                          }, 1700); // 1.7 секунды на анимацию
                        }
                     } else {
                        // Логика для ПК (сразу переход)
@@ -480,11 +480,19 @@ export default function FacadePriceList() {
                            src={GENERIC_SVG_SPINNER}
                            alt="Spinner"
                            className={`absolute w-24 h-24 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out delay-300
-                             opacity-0 scale-0 
-                             group-hover:scale-100 group-hover:opacity-100
-                             group-[.mobile-active]:scale-100 group-[.mobile-active]:opacity-100
-                           `}
-                        />
+     
+     /* --- ВОТ ЗДЕСЬ ИЗМЕНЕНИЯ --- */
+     scale-0 
+     /* На мобильных (по умолчанию) делаем его 75% от размера */
+     group-[.mobile-active]:scale-75 
+     group-[.mobile-active]:opacity-100
+     
+     /* На ПК (md и выше) возвращаем 100% */
+     md:group-hover:scale-100 
+     group-hover:opacity-100
+     /* --------------------------- */
+   `}
+/>
 
                         {/* 3. Wireframe */}
                         <img 
