@@ -402,12 +402,51 @@ export default function FacadePriceList() {
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
             <h2 className="text-center text-slate-400 mb-8 uppercase tracking-widest text-sm font-semibold relative z-20 bg-slate-900/50 inline-block px-4 py-1 rounded-full mx-auto backdrop-blur-sm">Выберите производителя</h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {manufacturers.map((man) => (
+                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {manufacturers.map((man) => {
+                // Хук для состояния "активности" на мобильном (чтобы имитировать hover)
+                // ВАЖНО: Так как мы внутри map, мы не можем использовать useState напрямую здесь.
+                // Поэтому мы используем простое решение с проверкой класса.
+                
+                return (
                 <div 
                   key={man.id}
-                  onClick={() => setSelectedManId(man.id)}
-                  className={`group relative h-64 bg-slate-800 rounded-3xl overflow-hidden cursor-pointer hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 border border-slate-700 hover:border-orange-500/50 
+                  onClick={(e) => {
+                    // Проверяем, мобильное ли это устройство (по ширине экрана)
+                    const isMobile = window.innerWidth < 768;
+                    
+                    if (isMobile) {
+                       // Логика для мобильных
+                       const card = e.currentTarget;
+                       // Если анимация уже была запущена (класс group-active добавлен нами ранее) - переходим
+                       if (card.classList.contains('mobile-active')) {
+                          setSelectedManId(man.id);
+                       } else {
+                          // Если это первый клик - запускаем анимацию
+                          // Сначала сбрасываем активность у всех других
+                          document.querySelectorAll('.mobile-active').forEach(el => el.classList.remove('mobile-active'));
+                          
+                          // Добавляем класс активности текущей
+                          card.classList.add('mobile-active');
+                          
+                          // Через 1.5 секунды (время анимации) делаем переход автоматически?
+                          // Или ждем второго клика? По вашему ТЗ вы просили "не открывалась бы, пока не проиграется".
+                          // Сделаем авто-переход через задержку для удобства:
+                          setTimeout(() => {
+                             setSelectedManId(man.id);
+                          }, 1200); // 1.2 секунды на анимацию
+                       }
+                    } else {
+                       // Логика для ПК (сразу переход)
+                       setSelectedManId(man.id);
+                    }
+                  }}
+                  className={`group relative h-64 bg-slate-800 rounded-3xl overflow-hidden cursor-pointer 
+                    transition-all duration-300 border border-slate-700 
+                    /* Стили ховера для ПК */
+                    hover:shadow-2xl hover:shadow-orange-500/10 hover:border-orange-500/50 
+                    /* Стили для "активного" состояния на мобильном (дублируют hover) */
+                    [&.mobile-active]:shadow-2xl [&.mobile-active]:shadow-orange-500/10 [&.mobile-active]:border-orange-500/50
                     ${man.id === 'ultradecor' ? 'md:col-span-2 md:w-[calc(50%-8px)] md:justify-self-center' : ''}
                   `}
                 >
@@ -420,32 +459,52 @@ export default function FacadePriceList() {
                           src={getMainLogo(man.id)} 
                           alt="Main" 
                           className={`transition-all duration-700 ease-in-out absolute w-auto max-w-none bottom-0 left-1/2 opacity-20 
-                            group-hover:left-8 group-hover:translate-x-0 group-hover:bottom-auto group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:opacity-80 
+                            /* Анимация при наведении (ПК) */
+                            group-hover:left-8 group-hover:translate-x-0 group-hover:bottom-auto group-hover:top-1/2 group-hover:-translate-y-1/2 group-hover:opacity-80
                             ${man.id === 'egger' 
                               ? 'h-[200%] group-hover:h-[65%] -translate-x-1/2 translate-y-[26%]' 
                               : 'h-[150%] group-hover:h-[50%] -translate-x-1/2'
-                            }`}
+                            }
+                            
+                            /* Анимация при клике (Мобилки) - Дублируем те же свойства */
+                            group-[.mobile-active]:left-8 group-[.mobile-active]:translate-x-0 group-[.mobile-active]:bottom-auto group-[.mobile-active]:top-1/2 group-[.mobile-active]:-translate-y-1/2 group-[.mobile-active]:opacity-80
+                            ${man.id === 'egger' 
+                              ? 'group-[.mobile-active]:h-[65%]' 
+                              : 'group-[.mobile-active]:h-[50%]'
+                            }
+                          `}
                         />
                         
                         {/* 2. Spinner */}
                         <img 
                            src={GENERIC_SVG_SPINNER}
                            alt="Spinner"
-                           className="absolute w-24 h-24 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 scale-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-out delay-300"
+                           className={`absolute w-24 h-24 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out delay-300
+                             opacity-0 scale-0 
+                             group-hover:scale-100 group-hover:opacity-100
+                             group-[.mobile-active]:scale-100 group-[.mobile-active]:opacity-100
+                           `}
                         />
 
                         {/* 3. Wireframe */}
                         <img 
                            src={GENERIC_SVG_RIGHT}
                            alt="Right"
-                           className="absolute w-32 h-auto top-1/2 right-8 -translate-y-1/2 translate-x-12 opacity-0 scale-50 group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-700 ease-out delay-500"
+                           className={`absolute w-32 h-auto top-1/2 right-8 -translate-y-1/2 translate-x-12 transition-all duration-700 ease-out delay-500
+                             opacity-0 scale-50 
+                             group-hover:translate-x-0 group-hover:scale-100 group-hover:opacity-100
+                             group-[.mobile-active]:translate-x-0 group-[.mobile-active]:scale-100 group-[.mobile-active]:opacity-100
+                           `}
                         />
                       </>
                     ) : (
                       <img 
                         src={man.image} 
                         alt={man.name} 
-                        className="w-full h-full inset-0 object-cover opacity-60 group-hover:opacity-40 group-hover:scale-105 transition-all duration-700"
+                        className={`w-full h-full inset-0 object-cover transition-all duration-700
+                          opacity-60 group-hover:opacity-40 group-hover:scale-105
+                          group-[.mobile-active]:opacity-40 group-[.mobile-active]:scale-105
+                        `}
                       />
                     )}
                     
@@ -454,16 +513,22 @@ export default function FacadePriceList() {
                   
                   <div className="absolute bottom-0 left-0 p-6 w-full">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-3xl font-bold text-white group-hover:text-orange-400 transition-colors">
+                      <h3 className={`text-3xl font-bold text-white transition-colors
+                        group-hover:text-orange-400
+                        group-[.mobile-active]:text-orange-400
+                      `}>
                         {man.name}
                       </h3>
-                      <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+                      <div className={`w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center transition-colors
+                        group-hover:bg-orange-500
+                        group-[.mobile-active]:bg-orange-500
+                      `}>
                         <ChevronLeft className="w-5 h-5 rotate-180" />
                       </div>
                     </div>
                   </div>
                 </div>
-              ))}
+              )})}
             </div>
           </div>
         )}
